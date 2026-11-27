@@ -1,0 +1,40 @@
+name: GedaechtnisPfad
+options:
+  bundleIdPrefix: de.gedaechtnispfad
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  GedaechtnisPfad:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+        excludes:
+          - Info.plist
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Gedächtnis-Pfad
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: Das Mikrofon wird benötigt, damit du die Verse sprechen kannst.
+        NSSpeechRecognitionUsageDescription: Deine Aussprache wird in Text umgewandelt und mit dem Vers verglichen.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.gedaechtnispfad.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
